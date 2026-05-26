@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Lesson — The Alphabet & Classroom</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;0,900;1,300&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --cream: #faf7f2;
+    --warm: #f5ede0;
+    --gold: #c9a84c;
+    --gold-light: #f0d98a;
+    --red: #d04a2f;
+    --green: #2a7a5e;
+    --blue: #2d5fa6;
+    --muted: #7a7469;
+    --border: #e0d8cc;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .header {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 48px 40px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(201,168,76,0.18) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .header-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+  .header h1 span { color: var(--gold); }
+  .header p { color: rgba(250,247,242,0.65); font-size: 15px; max-width: 480px; }
+
+  .tabs {
+    display: flex;
+    background: var(--ink);
+    padding: 0 40px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    overflow-x: auto;
+  }
+  .tab-btn {
+    background: none;
+    border: none;
+    color: rgba(250,247,242,0.45);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: .06em;
+    padding: 14px 20px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all .2s;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: var(--cream); }
+  .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  .main { max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .sec-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.7rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .sec-sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+  }
+  .card-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  code {
+    background: var(--warm);
+    border: 1px solid var(--border);
+    padding: 1px 7px;
+    border-radius: 5px;
+    font-family: monospace;
+    font-size: 14px;
+    color: var(--red);
+  }
+
+  .tip-box {
+    background: linear-gradient(135deg, #fffbf0, #fdf4e0);
+    border: 1px solid var(--gold-light);
+    border-left: 3px solid var(--gold);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-top: 20px;
+    font-size: 14px;
+  }
+  .tip-box strong { color: var(--gold); }
+
+  /* ── REVIEW TABLE ── */
+  .review-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .review-table th {
+    background: var(--warm);
+    text-align: left;
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .review-table td { padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .review-table tr:last-child td { border-bottom: none; }
+  .review-table tr:hover td { background: var(--warm); }
+  .tag { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 12px; font-weight: 500; }
+  .tag-grammar { background: #dbeafe; color: #1e40af; }
+  .tag-vocab   { background: #dcfce7; color: #166534; }
+
+  /* ── DIALOGUE ── */
+  .dialogue { display: flex; flex-direction: column; gap: 12px; }
+  .line { display: flex; gap: 12px; align-items: flex-start; }
+  .speaker {
+    font-size: 11px; font-weight: 700; letter-spacing: .08em;
+    text-transform: uppercase; min-width: 80px;
+    padding-top: 3px; color: var(--muted);
+  }
+  .bubble {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px 12px 12px 4px;
+    padding: 10px 16px;
+    font-size: 15px;
+    flex: 1;
+  }
+  .line.b .bubble { background: var(--ink); color: var(--cream); border-color: var(--ink); border-radius: 12px 12px 4px 12px; }
+
+  /* ── ALPHABET TABLE ── */
+  .alpha-table { width: 100%; border-collapse: collapse; }
+  .alpha-table th {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    text-align: left;
+  }
+  .alpha-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    font-size: 15px;
+    vertical-align: middle;
+  }
+  .alpha-table tr:last-child td { border-bottom: none; }
+  .alpha-table tr:hover td { background: var(--warm); }
+  .letter-big {
+    font-family: 'Fraunces', serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--ink);
+  }
+  .letter-big.vowel { color: var(--gold); }
+  .pron-badge {
+    display: inline-block;
+    background: var(--warm);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--blue);
+    letter-spacing: .03em;
+  }
+  .letter-example { font-size: 13px; color: var(--muted); font-style: italic; }
+
+  /* ── EXPRESSIONS ── */
+  .expr-list { display: flex; flex-direction: column; gap: 14px; }
+  .expr-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .expr-top {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 18px;
+    background: var(--warm);
+  }
+  .expr-en {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    flex: 1;
+  }
+  .expr-pron {
+    font-size: 13px;
+    color: var(--blue);
+    font-weight: 600;
+    background: #fff;
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .expr-bottom {
+    padding: 12px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border-top: 1px solid var(--border);
+    background: #fff;
+  }
+  .expr-pt { font-size: 14px; color: var(--muted); }
+  .expr-example { font-size: 14px; font-style: italic; color: var(--ink); }
+  .expr-context {
+    font-size: 12px;
+    display: inline-block;
+    margin-top: 4px;
+    background: #f0f9ff;
+    color: #0369a1;
+    border: 1px solid #bae6fd;
+    padding: 2px 10px;
+    border-radius: 20px;
+  }
+
+  /* ── VOCAB CARDS ── */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+  }
+  .vocab-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    background: var(--warm);
+  }
+  .vocab-card .vc-en {
+    font-family: 'Fraunces', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+  .vocab-card .vc-pron {
+    font-size: 12px;
+    color: var(--blue);
+    font-weight: 600;
+    margin: 2px 0 6px;
+  }
+  .vocab-card .vc-pt {
+    font-size: 13px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 8px;
+    margin-top: 6px;
+  }
+  .vocab-card .vc-ex { font-size: 12px; font-style: italic; margin-top: 4px; }
+
+  /* ── PRACTICE ── */
+  .progress-bar-wrap { background: var(--border); border-radius: 20px; height: 6px; margin: 20px 0 28px; overflow: hidden; }
+  .progress-bar { height: 100%; background: var(--gold); border-radius: 20px; transition: width .4s; }
+
+  .quiz-block { margin-bottom: 24px; }
+  .quiz-q {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .quiz-q .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px; height: 26px;
+    min-width: 26px;
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .opt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all .15s;
+    background: #fff;
+    user-select: none;
+  }
+  .opt:hover { border-color: var(--gold); background: #fffbf0; }
+  .opt.correct { background: #dcfce7; border-color: #16a34a; color: #15803d; pointer-events: none; }
+  .opt.wrong   { background: #fee2e2; border-color: #dc2626; color: #b91c1c; pointer-events: none; }
+  .opt .radio { width: 18px; height: 18px; border: 2px solid var(--border); border-radius: 50%; flex-shrink: 0; }
+  .opt.correct .radio { background: #16a34a; border-color: #16a34a; }
+  .opt.wrong   .radio { background: #dc2626; border-color: #dc2626; }
+  .opt.locked  { pointer-events: none; opacity: .5; }
+
+  .feedback {
+    margin-top: 8px;
+    font-size: 13px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    display: none;
+    line-height: 1.5;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok  { background: #dcfce7; color: #15803d; }
+  .feedback.bad { background: #fee2e2; color: #b91c1c; }
+
+  .fill-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .fill-input {
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    flex: 1;
+    min-width: 180px;
+    max-width: 360px;
+    outline: none;
+    transition: border .15s;
+  }
+  .fill-input:focus { border-color: var(--gold); }
+  .fill-input.correct { border-color: #16a34a; background: #dcfce7; }
+  .fill-input.wrong   { border-color: #dc2626; background: #fee2e2; }
+
+  .check-btn {
+    background: var(--ink);
+    color: var(--cream);
+    border: none;
+    padding: 10px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background .15s;
+    white-space: nowrap;
+  }
+  .check-btn:hover { background: var(--gold); color: var(--ink); }
+
+  .score-box {
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 12px;
+    padding: 32px 28px;
+    text-align: center;
+    display: none;
+    margin-top: 16px;
+  }
+  .score-box.show { display: block; }
+  .score-box .big-num {
+    font-family: 'Fraunces', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .score-box p { color: rgba(250,247,242,0.7); margin-top: 8px; font-size: 15px; }
+
+  /* proper/common nouns visual */
+  .noun-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .noun-box { border-radius: 10px; padding: 18px 20px; }
+  .noun-box h4 { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-bottom: 10px; }
+  .noun-box.proper { background: var(--warm); border: 2px solid var(--gold); }
+  .noun-box.common { background: #f0f4ff; border: 2px solid #a5b4fc; }
+  .noun-examples { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .noun-tag { padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; }
+  .proper .noun-tag { background: var(--gold-light); color: var(--ink); }
+  .common .noun-tag { background: #c7d2fe; color: #1e1b4b; }
+
+  @media(max-width: 540px) {
+    .header { padding: 32px 20px 28px; }
+    .tabs { padding: 0 16px; }
+    .main { padding: 28px 16px 60px; }
+    .card { padding: 20px 18px; }
+    .noun-grid { grid-template-columns: 1fr; }
+    .vocab-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-tag">Practical English · Episode 1</div>
+  <h1>The <span>Alphabet</span><br>& The Classroom</h1>
+  <p>Seu guia de estudo pessoal — revisão + conteúdo novo + prática.</p>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('review',this)">📋 Revisão</button>
+  <button class="tab-btn" onclick="switchTab('new',this)">📖 Conteúdo Novo</button>
+  <button class="tab-btn" onclick="switchTab('practice',this)">✏️ Prática</button>
+</div>
+
+<div class="main">
+
+<!-- ══════════════════════════════════════
+     SECTION 1 — REVIEW
+══════════════════════════════════════ -->
+<div class="section active" id="review">
+
+  <p class="sec-title">Revisão da última aula</p>
+  <p class="sec-sub">Tudo o que a gente viu. Leia com calma e anote o que quiser!</p>
+
+  <div class="card">
+    <div class="card-label">Gramática</div>
+    <table class="review-table">
+      <thead>
+        <tr><th>Tópico</th><th>O que aprendemos</th><th>Exemplo</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="tag tag-grammar">Verb to be</span></td>
+          <td>Como conjugar <em>am / is / are</em></td>
+          <td><code>I am</code> · <code>You are</code> · <code>She is</code></td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-grammar">Futuro com will</span></td>
+          <td>Falar sobre planos e sonhos futuros</td>
+          <td><code>I will be a psychologist.</code></td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-grammar">Perguntas (to be)</span></td>
+          <td>Inverta sujeito + verbo para perguntar</td>
+          <td><code>Are you…?</code> · <code>Where is she from?</code></td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-grammar">Perguntas (do/does)</span></td>
+          <td>Use <em>do / does</em> para os outros verbos</td>
+          <td><code>Do you like pizza?</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Vocabulário da aula passada</div>
+    <div class="vocab-grid">
+      <div class="vocab-card">
+        <div class="vc-en">sick</div>
+        <div class="vc-pron">sik</div>
+        <div class="vc-pt">🇧🇷 doente</div>
+        <div class="vc-ex">"She is sick today."</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vc-en">teenagers</div>
+        <div class="vc-pron">tí-nei-djerz</div>
+        <div class="vc-pt">🇧🇷 adolescentes</div>
+        <div class="vc-ex">"She works with teenagers."</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vc-en">anxiety</div>
+        <div class="vc-pron">an-zái-e-ti</div>
+        <div class="vc-pt">🇧🇷 ansiedade</div>
+        <div class="vc-ex">"Anxiety is common today."</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vc-en">depression</div>
+        <div class="vc-pron">di-préh-shon</div>
+        <div class="vc-pt">🇧🇷 depressão</div>
+        <div class="vc-ex">"He is treating depression."</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vc-en">rivalry</div>
+        <div class="vc-pron">rái-val-ri</div>
+        <div class="vc-pt">🇧🇷 rivalidade</div>
+        <div class="vc-ex">"There is rivalry here."</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vc-en">receives</div>
+        <div class="vc-pron">ri-sívz</div>
+        <div class="vc-pt">🇧🇷 recebe</div>
+        <div class="vc-ex">"The company receives visitors."</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Expressões que você usou na aula passada</div>
+    <div class="dialogue">
+      <div class="line">
+        <span class="speaker">Você</span>
+        <div class="bubble">Where are you from?</div>
+      </div>
+      <div class="line b">
+        <span class="speaker">Estrangeiro</span>
+        <div class="bubble">I'm from Germany. And you?</div>
+      </div>
+      <div class="line">
+        <span class="speaker">Você</span>
+        <div class="bubble">I'm from Brazil. I'm a psychologist.</div>
+      </div>
+      <div class="line b">
+        <span class="speaker">Estrangeiro</span>
+        <div class="bubble">Oh, interesting! Do you work with adults or teenagers?</div>
+      </div>
+      <div class="line">
+        <span class="speaker">Você</span>
+        <div class="bubble">I work with adults. My company receives a lot of visits from people around the world.</div>
+      </div>
+    </div>
+    <div class="tip-box">
+      <strong>💡 Lembra?</strong> Quando não souber uma palavra, diga <code>I don't know</code> — é natural e correto! Todo nativo fala isso.
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════
+     SECTION 2 — NEW CONTENT
+══════════════════════════════════════ -->
+<div class="section" id="new">
+
+  <p class="sec-title">Conteúdo Novo</p>
+  <p class="sec-sub">O alfabeto, expressões da sala de aula e gramática de substantivos.</p>
+
+  <!-- ALPHABET TABLE -->
+  <div class="card">
+    <div class="card-label">O Alfabeto — como se fala em português</div>
+    <p style="font-size:14px;color:var(--muted);margin-bottom:16px;">As letras em <span style="color:var(--gold);font-weight:700;">dourado</span> são as vogais (A, E, I, O, U). A coluna "como falar" é a pronúncia adaptada pro português — não precisa ser perfeita, só aproximada!</p>
+    <div style="overflow-x:auto;">
+    <table class="alpha-table">
+      <thead>
+        <tr>
+          <th>Letra</th>
+          <th>Como falar</th>
+          <th>Dica / exemplo</th>
+        </tr>
+      </thead>
+      <tbody id="alphaBody"></tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- KEY EXPRESSIONS -->
+  <div class="card">
+    <div class="card-label">Expressões principais da aula</div>
+    <div class="expr-list" id="exprList"></div>
+  </div>
+
+  <!-- CLASSROOM VOCAB -->
+  <div class="card">
+    <div class="card-label">Vocabulário da sala de aula</div>
+    <div class="vocab-grid">
+      <div class="vocab-card">
+        <div class="vc-en">book</div>
+        <div class="vc-pron">buk</div>
+        <div class="vc-pt">🇧🇷 livro</div>
+        <div class="vc-ex">"Open your book."</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vc-en">spell</div>
+        <div class="vc-pron">spel</div>
+        <div class="vc-pt">🇧🇷 soletrar</div>
+        <div class="vc-ex">"How do you spell it?"</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vc-en">letter</div>
+        <div class="vc-pron">lé-ter</div>
+        <div class="vc-pt">🇧🇷 letra</div>
+        <div class="vc-ex">"What letter is this?"</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vc-en">word</div>
+        <div class="vc-pron">uôrd</div>
+        <div class="vc-pt">🇧🇷 palavra</div>
+        <div class="vc-ex">"Write the word."</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vc-en">name</div>
+        <div class="vc-pron">neim</div>
+        <div class="vc-pt">🇧🇷 nome</div>
+        <div class="vc-ex">"What's your name?"</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vc-en">excuse me</div>
+        <div class="vc-pron">ex-kiúz mi</div>
+        <div class="vc-pt">🇧🇷 com licença / como?</div>
+        <div class="vc-ex">"Excuse me, what's that?"</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIALOGUE MODEL -->
+  <div class="card">
+    <div class="card-label">Diálogo modelo — soletrar o nome</div>
+    <p style="font-size:14px;color:var(--muted);margin-bottom:16px;">Esse é o tipo de conversa que você vai praticar na aula. Leia em voz alta se puder!</p>
+    <div class="dialogue">
+      <div class="line"><span class="speaker">A</span><div class="bubble">Hello, I'm Carol Ferreira.</div></div>
+      <div class="line b"><span class="speaker">B</span><div class="bubble">Excuse me?</div></div>
+      <div class="line"><span class="speaker">A</span><div class="bubble">How do you spell that?</div></div>
+      <div class="line b"><span class="speaker">B</span><div class="bubble">C-A-R-O-L.</div></div>
+      <div class="line"><span class="speaker">A</span><div class="bubble">Thanks!</div></div>
+    </div>
+    <div class="tip-box">
+      <strong>💡 Na dúvida:</strong> Fale <code>Excuse me?</code> quando não entender algo — é educado e super natural. É como um "Como?" em português.
+    </div>
+  </div>
+
+  <!-- PROPER VS COMMON NOUNS -->
+  <div class="card">
+    <div class="card-label">Gramática — Nomes próprios vs. comuns</div>
+    <div class="noun-grid">
+      <div class="noun-box proper">
+        <h4>🔠 Proper Nouns — Nomes Próprios</h4>
+        <p style="font-size:14px;">Nomes de pessoas e lugares. Sempre com <strong>letra maiúscula</strong>.</p>
+        <div class="noun-examples">
+          <span class="noun-tag">Carol</span>
+          <span class="noun-tag">Brazil</span>
+          <span class="noun-tag">São Paulo</span>
+          <span class="noun-tag">Google</span>
+        </div>
+      </div>
+      <div class="noun-box common">
+        <h4>🔡 Common Nouns — Nomes Comuns</h4>
+        <p style="font-size:14px;">Palavras do dia a dia. Letra minúscula (exceto no início de frase).</p>
+        <div class="noun-examples">
+          <span class="noun-tag">doctor</span>
+          <span class="noun-tag">student</span>
+          <span class="noun-tag">book</span>
+          <span class="noun-tag">morning</span>
+        </div>
+      </div>
+    </div>
+    <div class="tip-box" style="margin-top:16px;">
+      <strong>💡 Atenção:</strong> Em inglês, dias da semana e meses também são maiúsculos! <code>Monday</code>, <code>January</code> — diferente do português.
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════
+     SECTION 3 — PRACTICE
+══════════════════════════════════════ -->
+<div class="section" id="practice">
+
+  <p class="sec-title">Hora de praticar ✏️</p>
+  <p class="sec-sub">Responda tudo e veja seu resultado no final!</p>
+
+  <div class="progress-bar-wrap"><div class="progress-bar" id="progressBar" style="width:0%"></div></div>
+
+  <!-- Q1 -->
+  <div class="card quiz-block">
+    <div class="quiz-q"><span class="num">1</span>Como você pediria pra alguém soletrar o nome deles?</div>
+    <div class="options">
+      <div class="opt" onclick="checkMC(this,'wrong',1)"><div class="radio"></div> Where are you from?</div>
+      <div class="opt" onclick="checkMC(this,'correct',1)"><div class="radio"></div> How do you spell that?</div>
+      <div class="opt" onclick="checkMC(this,'wrong',1)"><div class="radio"></div> What is your name?</div>
+    </div>
+    <div class="feedback ok">✅ Isso mesmo! <strong>"How do you spell that?"</strong> — essa expressão vai salvar você muitas vezes.</div>
+    <div class="feedback bad">❌ A expressão certa é <strong>"How do you spell that?"</strong> — use quando não entender como se escreve algo.</div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="card quiz-block">
+    <div class="quiz-q"><span class="num">2</span>Alguém diz um nome que você não entendeu. O que você fala?</div>
+    <div class="options">
+      <div class="opt" onclick="checkMC(this,'wrong',2)"><div class="radio"></div> I don't know.</div>
+      <div class="opt" onclick="checkMC(this,'wrong',2)"><div class="radio"></div> Thanks!</div>
+      <div class="opt" onclick="checkMC(this,'correct',2)"><div class="radio"></div> Excuse me?</div>
+    </div>
+    <div class="feedback ok">✅ Perfeito! <strong>"Excuse me?"</strong> é o jeito educado de pedir pra alguém repetir — como um "Como?" em português.</div>
+    <div class="feedback bad">❌ Use <strong>"Excuse me?"</strong> quando não entender — é educado e muito natural.</div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="card quiz-block">
+    <div class="quiz-q"><span class="num">3</span>Como se pronuncia a letra <strong>G</strong> em inglês?</div>
+    <div class="options">
+      <div class="opt" onclick="checkMC(this,'wrong',3)"><div class="radio"></div> gui</div>
+      <div class="opt" onclick="checkMC(this,'correct',3)"><div class="radio"></div> dji</div>
+      <div class="opt" onclick="checkMC(this,'wrong',3)"><div class="radio"></div> gue</div>
+    </div>
+    <div class="feedback ok">✅ Isso! G se fala <strong>"dji"</strong> — parecido com o J do português. Por isso "DJ" faz sentido!</div>
+    <div class="feedback bad">❌ G em inglês se fala <strong>"dji"</strong> — bem diferente do nosso "gê"!</div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="card quiz-block">
+    <div class="quiz-q"><span class="num">4</span>Complete a conversa com a expressão certa:</div>
+    <div class="dialogue" style="margin-bottom:14px;">
+      <div class="line"><span class="speaker">A</span><div class="bubble">Hello, I'm John Bellis.</div></div>
+      <div class="line b"><span class="speaker">B</span><div class="bubble">___________?</div></div>
+      <div class="line"><span class="speaker">A</span><div class="bubble">B-E-L-L-I-S.</div></div>
+    </div>
+    <div class="fill-row">
+      <input class="fill-input" id="q4" type="text" placeholder="o que B respondeu?">
+      <button class="check-btn" onclick="checkFill('q4',['excuse me','how do you spell','how do you spell that'],'q4fb')">Verificar</button>
+    </div>
+    <div class="feedback" id="q4fb-ok">✅ Boa! <strong>"Excuse me?"</strong> ou <strong>"How do you spell that?"</strong> — as duas funcionam aqui.</div>
+    <div class="feedback" id="q4fb-bad">❌ B não entendeu o nome, então falaria <strong>"Excuse me?"</strong> para pedir que A repita/soletre.</div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="card quiz-block">
+    <div class="quiz-q"><span class="num">5</span>Qual dessas palavras é um <em>proper noun</em> (nome próprio)?</div>
+    <div class="options">
+      <div class="opt" onclick="checkMC(this,'wrong',5)"><div class="radio"></div> student</div>
+      <div class="opt" onclick="checkMC(this,'wrong',5)"><div class="radio"></div> book</div>
+      <div class="opt" onclick="checkMC(this,'correct',5)"><div class="radio"></div> Brazil</div>
+    </div>
+    <div class="feedback ok">✅ Certo! <strong>Brazil</strong> é nome de lugar → proper noun → letra maiúscula sempre.</div>
+    <div class="feedback bad">❌ <strong>Brazil</strong> é o proper noun — é um nome de lugar e sempre tem letra maiúscula.</div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="card quiz-block">
+    <div class="quiz-q"><span class="num">6</span>Como você se apresentaria para um estrangeiro e diria sua profissão?</div>
+    <div class="options">
+      <div class="opt" onclick="checkMC(this,'wrong',6)"><div class="radio"></div> "I from Brazil. Psychologist am I."</div>
+      <div class="opt" onclick="checkMC(this,'correct',6)"><div class="radio"></div> "I'm from Brazil. I'm a psychologist."</div>
+      <div class="opt" onclick="checkMC(this,'wrong',6)"><div class="radio"></div> "I am Brazil. I psychologist."</div>
+    </div>
+    <div class="feedback ok">✅ Perfeito! <strong>"I'm from Brazil. I'm a psychologist."</strong> — simples, claro e natural.</div>
+    <div class="feedback bad">❌ O correto é <strong>"I'm from Brazil. I'm a psychologist."</strong> — não esqueça do <em>I'm</em> (I am) e do <em>a</em> antes da profissão.</div>
+  </div>
+
+  <button class="check-btn" onclick="showScore()" style="width:100%;padding:14px;font-size:15px;margin-top:4px;">Ver meu resultado 🎯</button>
+
+  <div class="score-box" id="scoreBox">
+    <div class="big-num" id="scoreNum">—</div>
+    <p id="scoreMsg"></p>
+  </div>
+
+</div>
+</div><!-- /main -->
+
+<script>
+// ── TAB SWITCH ──
+function switchTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── ALPHABET ──
+const alphaData = [
+  ['A','éi','como "ei" em "lei"'],
+  ['B','bi','como "bi" em "bicho"'],
+  ['C','si','como "si" em "cinema"'],
+  ['D','di','como "di" em "dia"'],
+  ['E','i','como "i" em "ilha"'],
+  ['F','ef','como "ef" em "elefante"'],
+  ['G','dji','como "dji" — diferente do nosso G!'],
+  ['H','éich','como "eich" — pouco comum isolado'],
+  ['I','ái','como "ái" — igual ao nosso "ai"'],
+  ['J','djêi','como "djei" — igual à sigla DJ'],
+  ['K','kei','como "kei" em "queixo"'],
+  ['L','el','como "el" em "elástico"'],
+  ['M','em','como "em" em "embora"'],
+  ['N','en','como "en" em "entrada"'],
+  ['O','ou','como "ou" em "ouro"'],
+  ['P','pi','como "pi" em "piada"'],
+  ['Q','quiú','como "kiú" — raro em inglês'],
+  ['R','ar','como "ar" — mais suave que o nosso R'],
+  ['S','es','como "es" em "escola"'],
+  ['T','ti','como "ti" em "tia"'],
+  ['U','iú','como "iú" — igual ao "you"'],
+  ['V','vi','como "vi" em "vida"'],
+  ['W','dábliu','como "dáblio" — letra do "duplo V"'],
+  ['X','ex','como "ex" em "ex-namorado"'],
+  ['Y','uai','como "uai" — sim, igual ao mineiro!'],
+  ['Z','zi','como "zi" em inglês americano'],
+];
+const vowelLetters = ['A','E','I','O','U'];
+const tbody = document.getElementById('alphaBody');
+alphaData.forEach(([l, pron, tip]) => {
+  const isVowel = vowelLetters.includes(l);
+  tbody.innerHTML += `
+    <tr>
+      <td><span class="letter-big ${isVowel?'vowel':''}">${l} ${l.toLowerCase()}</span></td>
+      <td><span class="pron-badge">${pron}</span></td>
+      <td><span class="letter-example">${tip}</span></td>
+    </tr>`;
+});
+
+// ── EXPRESSIONS ──
+const expressions = [
+  {
+    en: 'How do you spell that?',
+    pron: 'rau du iú espel dát?',
+    pt: 'Como se escreve isso? / Como se soletra?',
+    ex: '"My name is Ferreira." — "How do you spell that?"',
+    ctx: 'Quando não entende como se escreve'
+  },
+  {
+    en: 'Excuse me?',
+    pron: 'ex-kiúz mi?',
+    pt: 'Com licença? / Como? / Pode repetir?',
+    ex: '"I\'m from Pforzheim." — "Excuse me?"',
+    ctx: 'Quando não entendeu o que foi dito'
+  },
+  {
+    en: 'What\'s your name?',
+    pron: 'uóts ior neim?',
+    pt: 'Qual é o seu nome?',
+    ex: '"Hello! What\'s your name?"',
+    ctx: 'Apresentação formal ou informal'
+  },
+  {
+    en: 'How do you say… in English?',
+    pron: 'rau du iú sei... in ínglish?',
+    pt: 'Como se diz… em inglês?',
+    ex: '"How do you say \'saudade\' in English?"',
+    ctx: 'Quando quer aprender uma palavra nova'
+  },
+  {
+    en: 'I don\'t understand.',
+    pron: 'ái dont ânder-stând',
+    pt: 'Eu não entendi.',
+    ex: '"Sorry, I don\'t understand. Can you repeat?"',
+    ctx: 'Quando não compreendeu nada'
+  },
+  {
+    en: 'Can you repeat, please?',
+    pron: 'kân iú ri-pít, plíz?',
+    pt: 'Você pode repetir, por favor?',
+    ex: '"Can you repeat that, please? More slowly?"',
+    ctx: 'Pedir que a pessoa fale de novo'
+  },
+  {
+    en: 'Nice to meet you.',
+    pron: 'náis tu mit iú',
+    pt: 'Prazer em te conhecer.',
+    ex: '"I\'m Carol." — "Nice to meet you, Carol!"',
+    ctx: 'Sempre ao se apresentar pela primeira vez'
+  },
+  {
+    en: 'Where are you from?',
+    pron: 'uér ar iú from?',
+    pt: 'De onde você é?',
+    ex: '"Where are you from?" — "I\'m from Brazil."',
+    ctx: 'Perguntar a origem de alguém'
+  },
+];
+const exprContainer = document.getElementById('exprList');
+expressions.forEach(e => {
+  exprContainer.innerHTML += `
+    <div class="expr-item">
+      <div class="expr-top">
+        <div class="expr-en">${e.en}</div>
+        <div class="expr-pron">${e.pron}</div>
+      </div>
+      <div class="expr-bottom">
+        <div class="expr-pt">🇧🇷 ${e.pt}</div>
+        <div class="expr-example">💬 ${e.ex}</div>
+        <span class="expr-context">📌 ${e.ctx}</span>
+      </div>
+    </div>`;
+});
+
+// ── QUIZ ──
+let score = 0;
+let answered = {};
+const TOTAL = 6;
+
+function updateProgress() {
+  const done = Object.keys(answered).length;
+  document.getElementById('progressBar').style.width = (done/TOTAL*100)+'%';
+}
+
+function checkMC(el, result, qNum) {
+  if (answered['q'+qNum]) return;
+  answered['q'+qNum] = result;
+  const block = el.closest('.quiz-block');
+  el.classList.add(result);
+  block.querySelectorAll('.opt').forEach(o => { if(o!==el) o.classList.add('locked'); });
+  const fbs = block.querySelectorAll('.feedback');
+  if (result === 'correct') { fbs[0].classList.add('show'); score++; }
+  else fbs[1].classList.add('show');
+  updateProgress();
+}
+
+function checkFill(inputId, answers, fbBase) {
+  if (answered['fill_'+inputId]) return;
+  const input = document.getElementById(inputId);
+  const val = input.value.trim().toLowerCase();
+  const ok = answers.some(a => val.includes(a));
+  input.classList.add(ok ? 'correct' : 'wrong');
+  answered['fill_'+inputId] = ok ? 'correct' : 'wrong';
+  if (ok) score++;
+  document.getElementById(fbBase+'-ok').classList.toggle('show', ok);
+  document.getElementById(fbBase+'-bad').classList.toggle('show', !ok);
+  input.disabled = true;
+  updateProgress();
+}
+
+function showScore() {
+  const box = document.getElementById('scoreBox');
+  box.classList.add('show');
+  document.getElementById('scoreNum').textContent = score+'/'+TOTAL;
+  const msgs = [
+    'Continue tentando — cada erro é aprendizado! 💪',
+    'Bom esforço! Revise as expressões e tente de novo 📖',
+    'Você está no caminho certo! 🌟',
+    'Bom trabalho! Quase lá 🎉',
+    'Ótimo resultado! Você está arrasando ⭐',
+    'Perfeito! Você dominou tudo isso! 🏆'
+  ];
+  document.getElementById('scoreMsg').textContent = msgs[Math.min(score,5)];
+  box.scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
